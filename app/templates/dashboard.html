@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard | Learner's Point</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#052843',
+            secondary: '#0A303A',
+            accent: '#3B82F6',
+          },
+          animation: {
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .gradient-bg {
+      background: linear-gradient(135deg, #052843 0%, #0A303A 100%);
+    }
+
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+
+    .progress-ring__circle {
+      transition: stroke-dashoffset 0.5s ease;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+  </style>
+</head>
+
+{%include 'header.html'%}
+
+<body class="bg-gray-50 text-secondary">
+  <!-- Notification Bell -->
+
+
+  <!-- Mobile Menu Button -->
+  <button id="menu-btn" class="md:hidden p-2 fixed top-4 left-4 z-30 bg-white rounded-lg shadow-lg text-primary">
+    <i class="fas fa-bars text-xl"></i>
+  </button>
+
+  <div class="flex">
+
+
+
+    <main class="flex-1 p-6 ml-0 md:ml-64">
+      <!-- Welcome Banner -->
+      <div class="gradient-bg text-white rounded-xl p-6 mb-6 relative overflow-hidden">
+        <div class="absolute -right-10 -top-10 w-32 h-32 bg-white bg-opacity-10 rounded-full"></div>
+        <div class="absolute -right-5 -bottom-5 w-20 h-20 bg-white bg-opacity-10 rounded-full"></div>
+        <h1 class="lg:text-2xl text-xl font-bold mb-2">Welcome back, {{request.user.first_name}}!</h1>
+      </div>
+
+      <!-- Main Content -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- User Profile Card -->
+        <div class="lg:col-span-1">
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+            <div class="h-28 gradient-bg relative">
+              <div class="absolute inset-0 flex items-center justify-center opacity-20">
+                <i class="fas fa-user-graduate text-white text-6xl"></i>
+              </div>
+            </div>
+            <div class="p-6 relative text-center">
+              <img src="https://placehold.co/120x120?text=Alex" alt="User Avatar"
+                class="w-32 h-32 rounded-full border-4 border-white -mt-16 mx-auto shadow-md hover:shadow-lg transition-shadow duration-300" />
+              <h2 class="text-2xl font-bold mt-4">{{request.user.first_name}} {{request.user.last_name}}</h2>
+              <p class="text-gray-500">Student</p>
+
+              <div class="mt-4 text-left text-sm text-gray-600 space-y-2">
+                <div class="flex items-center gap-2 justify-center">
+                  <i class="fas fa-envelope text-accent text-[rgb(4,47,64)]"></i>
+                  <span>{{request.user.email}}</span>
+                </div>
+                <div class="flex items-center gap-2 justify-center">
+                  <i class="fas fa-phone text-accent text-[rgb(4,47,64)]"></i>
+                  <span>+1-234-567-8901</span>
+                </div>
+              </div>
+
+              <button class="mt-6 w-full py-2 bg-accent text-white rounded-lg bg-[rgb(4,47,64)] transition-colors">
+                Edit Profile
+              </button>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- Recent Activity and Popular Courses -->
+        <div class="lg:col-span-2 space-y-6">
+          <!-- Recent Activity -->
+          <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+            <div class=" p-2">
+              <h3 class="font-bold text-lg text-[rgb(4,47,64)]">Recent Activity</h3>
+            </div>
+            <div class="p-2">
+              <div
+                class="p-4 hover:bg-gray-50 bg-white drop-shadow-xl my-3 rounded-lg hover:-translate-y-1 transition-all duration-300 border-[0.1px] border-[rgba(0,0,0,0.1)]">
+                <div class="flex items-start gap-3">
+                  <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center mt-1">
+                    <i class="fas fa-user-plus text-green-500"></i>
+                  </div>
+                  <div>
+                    <p class="font-medium">5 new students enrolled</p>
+                    <p class="text-sm text-gray-500">Today at 10:45 AM</p>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="p-4 hover:bg-gray-50 bg-white drop-shadow-xl my-3 rounded-lg hover:-translate-y-1 transition-all duration-300 border-[0.1px] border-[rgba(0,0,0,0.1)]">
+                <div class="flex items-start gap-3">
+                  <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center mt-1">
+                    <i class="fas fa-book text-accent"></i>
+                  </div>
+                  <div>
+                    <p class="font-medium">New course "Advanced Python" added</p>
+                    <p class="text-sm text-gray-500">Yesterday at 2:30 PM</p>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="p-4 hover:bg-gray-50 bg-white drop-shadow-xl my-3 rounded-lg hover:-translate-y-1 transition-all duration-300 border-[0.1px] border-[rgba(0,0,0,0.1)]">
+                <div class="flex items-start gap-3">
+                  <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center mt-1">
+                    <i class="fas fa-comment-dollar text-purple-500"></i>
+                  </div>
+                  <div>
+                    <p class="font-medium">New payment received ($120)</p>
+                    <p class="text-sm text-gray-500">Yesterday at 9:15 AM</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="p-4 text-center">
+              <a href="#" class="text-[rgb(4,47,64)] hover:underline">View all activity</a>
+            </div>
+          </div>
+
+          <!-- Popular Courses -->
+          <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+            <div class=" p-4 flex justify-between items-center">
+              <h3 class="font-bold text-lg">My Courses</h3>
+              <a href="#" class="text-[rgb(4,47,64)] hover:underline">View all</a>
+            </div>
+            <div class="">
+              <div
+                class="p-4 hover:bg-gray-50 bg-white drop-shadow-xl my-3 rounded-lg hover:-translate-y-1 transition-all duration-300 border-[0.1px] border-[rgba(0,0,0,0.1)]">
+                <div class="flex items-center gap-4">
+                  <img src="https://placehold.co/80x60?text=Python" alt="Course"
+                    class="rounded-lg w-20 h-15 object-cover">
+                  <div class="flex-1">
+                    <h4 class="font-medium">Python for Beginners</h4>
+                    <div class="flex items-center gap-2 mt-1">
+                      <div class="flex items-center">
+                        <i class="fas fa-star text-yellow-400 text-sm"></i>
+                        <span class="text-sm ml-1">4.8</span>
+                      </div>
+                      <span class="text-gray-400 text-sm">•</span>
+                      <span class="text-gray-500 text-sm">125 students</span>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <p class="font-bold text-[rgb(4,47,64)]">$49.99</p>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="p-4 hover:bg-gray-50 bg-white drop-shadow-xl my-3 rounded-lg hover:-translate-y-1 transition-all duration-300 border-[0.1px] border-[rgba(0,0,0,0.1)]">
+                <div class="flex items-center gap-4">
+                  <img src="https://placehold.co/80x60?text=Web" alt="Course" class="rounded-lg w-20 h-15 object-cover">
+                  <div class="flex-1">
+                    <h4 class="font-medium">Web Development Bootcamp</h4>
+                    <div class="flex items-center gap-2 mt-1">
+                      <div class="flex items-center">
+                        <i class="fas fa-star text-yellow-400 text-sm"></i>
+                        <span class="text-sm ml-1">4.9</span>
+                      </div>
+                      <span class="text-gray-400 text-sm">•</span>
+                      <span class="text-gray-500 text-sm">98 students</span>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <p class="font-bold text-[rgb(4,47,64)]">$59.99</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="overlay" class="fixed inset-0 bg-black bg-opacity-50 hidden z-30 md:hidden"></div>
+
+  <script>
+    // Sidebar toggle
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("overlay");
+    const openBtn = document.getElementById("menu-btn");
+    const closeBtn = document.getElementById("close-btn");
+
+    openBtn.addEventListener("click", () => {
+      sidebar.classList.remove("-translate-x-full");
+      overlay.classList.remove("hidden");
+      document.body.style.overflow = 'hidden';
+    });
+
+    closeBtn.addEventListener("click", () => {
+      sidebar.classList.add("-translate-x-full");
+      overlay.classList.add("hidden");
+      document.body.style.overflow = 'auto';
+    });
+
+    overlay.addEventListener("click", () => {
+      sidebar.classList.add("-translate-x-full");
+      overlay.classList.add("hidden");
+      document.body.style.overflow = 'auto';
+    });
+
+    // Notification toggle
+    const notifBtn = document.getElementById("notif-btn");
+    const notifDropdown = document.getElementById("notif-dropdown");
+
+    notifBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      notifDropdown.classList.toggle("hidden");
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener("click", (e) => {
+      if (!notifDropdown.contains(e.target) && e.target !== notifBtn) {
+        notifDropdown.classList.add("hidden");
+      }
+    });
+
+    // Add animation to cards on scroll
+    const observerOptions = {
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("animate__animated", "animate__fadeInUp");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.card-hover').forEach(card => {
+      observer.observe(card);
+    });
+  </script>
+</body>
+
+</html>
